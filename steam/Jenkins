@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    stages {
+        stage('Gracze online') {
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+                    $appid = 730
+
+                    $url = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid"
+
+                    $result = Invoke-RestMethod -Uri $url -UseBasicParsing -TimeoutSec 20
+
+                    Write-Host "ID gry: $appid"
+                    Write-Host "Gracze online: $($result.response.player_count)"
+                '''
+            }
+        }
+    }
+}
